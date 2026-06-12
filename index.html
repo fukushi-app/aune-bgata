@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>あうね｜あなたに合う就労継続支援B型がみつかる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F4;
+  --ink:#2B2E2B;
+  --green:#2E6E62;
+  --green-deep:#1F4F46;
+  --sun:#F2C04C;
+  --blush:#F4DDD3;
+  --card:#FFFFFF;
+  --line:#DDE2DC;
+  --muted:#6B736C;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  font-family:'BIZ UDPGothic',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.9;
+}
+h1,h2,h3,.disp{font-family:'Zen Maru Gothic',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--green)}
+button{font-family:inherit;cursor:pointer}
+/* ===== header ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,247,244,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:980px;margin:0 auto}
+.logo{font-family:'Zen Maru Gothic';font-weight:900;font-size:26px;color:var(--green-deep);letter-spacing:.05em;text-decoration:none}
+.logo span{color:var(--sun)}
+.hd nav a{margin-left:18px;font-size:14px;text-decoration:none;color:var(--ink);font-weight:700}
+@media(max-width:640px){.hd nav a:not(.hd-cta){display:none}}
+.hd-cta{background:var(--green);color:#fff!important;padding:9px 18px;border-radius:999px}
+/* ===== hero ===== */
+.hero{padding:70px 0 50px;text-align:center;position:relative;overflow:hidden}
+.hero-eyebrow{display:inline-block;background:var(--blush);color:#9C5A3F;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,5.5vw,46px);font-weight:900;line-height:1.5;color:var(--green-deep)}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero p.lead{margin:22px auto 0;max-width:560px;color:var(--muted);font-size:16px}
+.hero .note{font-size:13px;color:var(--muted);margin-top:10px}
+/* ===== quiz (signature) ===== */
+.quiz{
+  max-width:620px;margin:40px auto 0;background:var(--card);
+  border:2px solid var(--green);border-radius:28px;
+  padding:34px 28px;box-shadow:0 14px 40px rgba(46,110,98,.12);
+  text-align:center;
+}
+.quiz .qnum{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.15em;margin-bottom:8px}
+.qbar{height:8px;background:#E8ECE7;border-radius:99px;margin-bottom:26px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s ease;width:0}
+.quiz h2.q{font-size:clamp(19px,3.5vw,24px);font-weight:700;line-height:1.6;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  background:#F2F5F1;border:2px solid transparent;border-radius:16px;
+  padding:16px 18px;font-size:16px;font-weight:700;color:var(--ink);
+  transition:border-color .15s, transform .15s;
+}
+.opt:hover,.opt:focus-visible{border-color:var(--green);transform:translateY(-2px)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .emo{font-size:24px;flex-shrink:0}
+.qstart{
+  background:var(--green);color:#fff;border:none;border-radius:999px;
+  font-size:18px;font-weight:700;padding:18px 44px;font-family:'Zen Maru Gothic';
+  box-shadow:0 8px 20px rgba(46,110,98,.3);transition:transform .15s;
+}
+.qstart:hover{transform:translateY(-2px)}
+.qstart:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.qsmall{font-size:13px;color:var(--muted);margin-top:14px}
+.qback{background:none;border:none;color:var(--muted);font-size:13px;margin-top:18px;text-decoration:underline}
+/* result card */
+.result-type{
+  background:linear-gradient(135deg,var(--green-deep),var(--green));
+  color:#fff;border-radius:22px;padding:30px 24px;margin-bottom:24px;
+}
+.result-type .rt-label{font-size:13px;letter-spacing:.2em;opacity:.85;font-weight:700}
+.result-type .rt-emoji{font-size:52px;display:block;margin:8px 0 4px}
+.result-type h3{font-size:clamp(22px,4vw,30px);font-weight:900;margin-bottom:10px}
+.result-type p{font-size:15px;line-height:1.9;opacity:.95;text-align:left}
+.result-head{font-size:15px;font-weight:700;color:var(--green-deep);margin:24px 0 14px;text-align:left}
+/* ===== facility cards ===== */
+.fcards{display:grid;gap:18px;text-align:left}
+.fcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;position:relative;
+}
+.fcard.best{border:2px solid var(--sun);box-shadow:0 8px 24px rgba(242,192,76,.2)}
+.fcard .badge{
+  position:absolute;top:-13px;left:18px;background:var(--sun);color:#5d4307;
+  font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px;
+}
+.fcard .match{float:right;font-family:'Zen Maru Gothic';font-weight:900;font-size:24px;color:var(--green)}
+.fcard .match small{font-size:12px;color:var(--muted);font-weight:700}
+.fcard h4{font-family:'Zen Maru Gothic';font-size:19px;font-weight:700;color:var(--green-deep)}
+.fcard .area{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font-size:12px;font-weight:700;background:#EAF1EC;color:var(--green-deep);padding:4px 12px;border-radius:999px}
+.tag.warm{background:var(--blush);color:#9C5A3F}
+/* sensory meter */
+.sensory{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0;background:#F6F8F5;border-radius:14px;padding:14px}
+.sitem{font-size:12px;font-weight:700;color:var(--muted)}
+.sitem .dots{display:flex;gap:3px;margin-top:4px}
+.sitem .dot{width:14px;height:14px;border-radius:50%;background:#DDE3DC}
+.sitem .dot.on{background:var(--green)}
+.honest{
+  border-left:4px solid var(--blush);background:#FDF8F5;border-radius:0 12px 12px 0;
+  padding:12px 16px;font-size:14px;margin-top:12px;
+}
+.honest b{color:#9C5A3F;font-size:13px;display:block;margin-bottom:2px}
+.fcard .cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cta-row button{
+  border-radius:999px;font-size:14px;font-weight:700;padding:10px 18px;border:2px solid var(--green);
+}
+.cta-row .b1{background:var(--green);color:#fff}
+.cta-row .b2{background:#fff;color:var(--green)}
+.cta-row .b3{background:none;border-color:var(--line);color:var(--muted)}
+.cta-row button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* ===== sections ===== */
+section{padding:70px 0}
+.sec-eyebrow{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.2em;text-align:center}
+section h2.sec-title{font-size:clamp(24px,4.5vw,34px);font-weight:900;text-align:center;color:var(--green-deep);margin:8px 0 14px;line-height:1.5}
+section p.sec-lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 40px;font-size:15px}
+/* why */
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.wcard{background:var(--bg);border-radius:var(--radius);padding:26px}
+.wcard .ico{font-size:36px;display:block;margin-bottom:10px}
+.wcard h3{font-size:18px;font-weight:700;color:var(--green-deep);margin-bottom:8px}
+.wcard p{font-size:14px;color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  font-family:'Zen Maru Gothic';font-weight:900;font-size:15px;
+  background:var(--sun);color:#5d4307;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.step h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+/* voice */
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.voice{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--line)}
+.voice p{font-size:15px}
+.voice .who{margin-top:12px;font-size:13px;color:var(--muted);font-weight:700}
+/* for facilities */
+.forfac{background:var(--green-deep);color:#fff}
+.forfac .sec-eyebrow{color:var(--sun)}
+.forfac h2.sec-title{color:#fff}
+.forfac p.sec-lead{color:rgba(255,255,255,.8)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.plan{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:26px}
+.plan.hot{background:#fff;color:var(--ink);border:2px solid var(--sun)}
+.plan h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.plan .price{font-family:'Zen Maru Gothic';font-weight:900;font-size:26px;margin:6px 0 14px}
+.plan ul{list-style:none;font-size:14px}
+.plan li{padding:6px 0;border-bottom:1px dashed rgba(128,128,128,.25)}
+.plan li::before{content:"✓ ";color:var(--sun);font-weight:700}
+.plan.hot li::before{color:var(--green)}
+.plan .pbadge{display:inline-block;background:var(--sun);color:#5d4307;font-size:11px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+footer{padding:40px 20px;text-align:center;font-size:13px;color:var(--muted)}
+.hidden{display:none}
+.fadein{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div style="background:#9C5A3F;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px 14px;line-height:1.6">
+⚠️ このサイトは検証用プロトタイプです。掲載されている事業所・利用者の声の一部はサンプル（架空）であり、実際のサービス提供・予約受付は行っていません。
+</div>
+<header>
+  <div class="hd">
+    <a class="logo" href="#">あうね<span>。</span></a>
+    <nav>
+      <a href="#why">あうね。とは</a>
+      <a href="#flow">使い方</a>
+      <a href="#forfac">事業所の方へ</a>
+      <a class="hd-cta" href="#quiz">診断する</a>
+    </nav>
+  </div>
+</header>
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="hero-eyebrow">就労継続支援B型 をさがすあたらしいかたち</span>
+    <h1>事業所をさがす前に、<br><span class="hl">じぶんの「はたらきたい」</span>を<br>見つけよう。</h1>
+    <p class="lead">「あうね。」は、検索じゃなく対話からはじまる、就労継続支援B型のマッチングサイト。3分の質問で、あなたの "はたらき方タイプ" と、相性のいい事業所がみつかります。</p>
+    <p class="note">むずかしい言葉は使いません。ぜんぶ、ひらがな表示にもできます。</p>
+    <!-- ===== quiz ===== -->
+    <div class="quiz" id="quiz" aria-live="polite">
+      <!-- start screen -->
+      <div id="q-start">
+        <h2 class="q" style="margin-bottom:8px">はたらき方タイプ診断</h2>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:24px">かんたんな質問が5つ。正解はありません。<br>いまの気持ちにいちばん近いものを選んでね。</p>
+        <button class="qstart" onclick="startQuiz()">診断をはじめる（約3分）</button>
+        <p class="qsmall">登録不要・無料・とちゅうでやめてもOK</p>
+      </div>
+      <!-- question screen -->
+      <div id="q-body" class="hidden">
+        <p class="qnum" id="qnum">QUESTION 1 / 5</p>
+        <div class="qbar"><i id="qbarfill"></i></div>
+        <h2 class="q" id="qtext"></h2>
+        <div class="opts" id="qopts"></div>
+        <button class="qback" onclick="backQuiz()" id="qback">← ひとつ前にもどる</button>
+      </div>
+      <!-- result screen -->
+      <div id="q-result" class="hidden"></div>
+    </div>
+  </div>
+</div>
+<!-- ============ WHY ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <p class="sec-eyebrow">WHY あうね。</p>
+    <h2 class="sec-title">「どこにあるか」より<br>「じぶんに合うか」で選べるサイト</h2>
+    <p class="sec-lead">パンフレットや一覧サイトではわからない、"通ってみないとわからないこと" を先に知れるようにしました。</p>
+    <div class="why-grid">
+      <div class="wcard">
+        <span class="ico">🔇</span>
+        <h3>センサリー情報を掲載</h3>
+        <p>音の大きさ・光のまぶしさ・人の多さ・においを5段階で表示。「静かな場所じゃないとつらい」その気持ちに、ちゃんと応えます。</p>
+      </div>
+      <div class="wcard">
+        <span class="ico">💬</span>
+        <h3>「合わないかも」も正直に</h3>
+        <p>いいことだけじゃなく、各事業所が「こういう人には合わないかも」を自分の言葉で書いています。だから入ったあとのギャップが少ない。</p>
+      </div>
+      <div class="wcard">
+        <span class="ico">🚪</span>
+        <h3>見学のハードルは3段階</h3>
+        <p>「いきなり見学はこわい」でも大丈夫。資料をもらう → オンラインで話す → 見学する。あなたのペースで選べます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ FLOW ============ -->
+<section id="flow">
+  <div class="wrap">
+    <p class="sec-eyebrow">HOW TO</p>
+    <h2 class="sec-title">あうね。の使い方</h2>
+    <p class="sec-lead">登録なしで診断まで体験できます。連絡先が必要なのは、事業所とつながりたくなったときだけ。</p>
+    <div class="steps">
+      <div class="step"><h3>タイプ診断をする</h3><p>5つの質問に答えると、あなたの「はたらき方タイプ」がわかります。</p></div>
+      <div class="step"><h3>合う事業所をみる</h3><p>タイプと相性のいい事業所が、相性スコアつきで表示されます。</p></div>
+      <div class="step"><h3>つながり方を選ぶ</h3><p>資料・オンライン・見学。いちばん気持ちがラクな方法でどうぞ。</p></div>
+      <div class="step"><h3>体験してきめる</h3><p>体験利用してから決めればOK。あわなければ、また探せばいい。</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ VOICES ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="sec-eyebrow">VOICES</p>
+    <h2 class="sec-title">先にみつけた人たちの声</h2>
+    <p class="sec-lead">※プロトタイプのためサンプル表示です</p>
+    <div class="voices">
+      <div class="voice"><p>「音に敏感で前の事業所をやめてしまったけど、センサリー情報のおかげで静かな作業室がある所をえらべた。半年つづいてます」</p><p class="who">20代・発達障害</p></div>
+      <div class="voice"><p>「『合わないかも』が書いてあるのが逆に信頼できた。正直な事業所なら大丈夫だと思えた」</p><p class="who">30代・精神障害</p></div>
+      <div class="voice"><p>「息子は電話も見学も苦手。『資料だけもらう』ボタンから始められたのが本当にありがたかったです」</p><p class="who">利用者のご家族</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ FOR FACILITIES ============ -->
+<section class="forfac" id="forfac">
+  <div class="wrap">
+    <p class="sec-eyebrow">FOR FACILITIES</p>
+    <h2 class="sec-title">事業所のみなさまへ</h2>
+    <p class="sec-lead">「あうね。」は数を集めるサイトではなく、"続く利用者さん" と出会うサイトです。ミスマッチによる早期退所を減らし、稼働率の安定につなげます。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>フリー掲載</h3>
+        <p class="price">¥0</p>
+        <ul>
+          <li>基本情報の掲載</li>
+          <li>作業内容・写真3枚</li>
+          <li>問い合わせ受付</li>
+        </ul>
+      </div>
+      <div class="plan hot">
+        <span class="pbadge">いちばん選ばれています</span>
+        <h3>マッチング掲載</h3>
+        <p class="price">¥9,800<small style="font-size:13px;font-weight:400">/月</small></p>
+        <ul>
+          <li>タイプ診断のマッチング対象に</li>
+          <li>センサリーレポート掲載</li>
+          <li>「合う人・合わないかも」欄</li>
+          <li>3段階CTA（資料/オンライン/見学）</li>
+          <li>写真無制限・スタッフ紹介</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>パートナー</h3>
+        <p class="price">¥24,800<small style="font-size:13px;font-weight:400">/月</small></p>
+        <ul>
+          <li>マッチング掲載のすべて</li>
+          <li>紹介動画・1日体験ムービー</li>
+          <li>センサリー測定の訪問代行</li>
+          <li>見学予約カレンダー連携</li>
+          <li>定着レポート（退所率分析）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p style="max-width:680px;margin:0 auto 14px;text-align:left;font-size:12px;line-height:1.9">
+  【免責事項】本サイトは構想検証のためのプロトタイプです。掲載事業所のうち「（サンプル）」表記のあるもの、および「先にみつけた人たちの声」はすべて架空の内容です。「はたらき方タイプ診断」および相性スコアは、通所先選びの参考のための独自指標であり、医学的・心理学的な診断や専門的アセスメントではありません。実際のご利用にあたっては、お住まいの市区町村・相談支援事業所にご相談ください。
+  </p>
+  <p>あうね。— あなたに合う就労継続支援B型がみつかる（プロトタイプ）</p>
+</footer>
+<script>
+/* ========= quiz data ========= */
+const QS = [
+  {q:"にぎやかな場所と、しずかな場所。<br>長くいられるのはどっち？",
+   o:[["🤫","しずかな場所。音が多いとつかれる","moku"],
+      ["🙂","どちらかというと、しずかめがいい","moku"],
+      ["😊","人の声がきこえるくらいが安心する","wai"],
+      ["🎉","にぎやかなほうが元気がでる","wai"]]},
+  {q:"やってみたいのは、どんな作業？",
+   o:[["✋","手をうごかす、ものづくり系","moku"],
+      ["💻","パソコンをつかう作業","moku"],
+      ["🍞","料理・カフェ・接客など、人にとどく仕事","wai"],
+      ["🌱","そうじ・農作業など、体をうごかす仕事","wai"]]},
+  {q:"あたらしい場所、はじめの一歩は？",
+   o:[["📄","まず資料をじっくり読みたい","slow"],
+      ["💻","オンラインで話せたら安心","slow"],
+      ["👀","見学して、ふんいきを見たい","go"],
+      ["🚀","体験までいっきにやってみたい","go"]]},
+  {q:"通うペース、理想にちかいのは？",
+   o:[["🌙","週1〜2日、午後からでも。少しずつ","slow"],
+      ["⛅","週2〜3日くらいから慣らしたい","slow"],
+      ["☀️","週4〜5日、生活リズムをつくりたい","go"],
+      ["🔥","しっかり通って、工賃もがんばりたい","go"]]},
+  {q:"スタッフとの距離感、どれが心地いい？",
+   o:[["🤝","こまめに声をかけてほしい","wai"],
+      ["🙋","困ったときに聞ける感じがいい","moku"],
+      ["📋","やることが決まっていれば一人でも平気","moku"],
+      ["👥","みんなでワイワイ相談しながらがいい","wai"]]},
+];
+const TYPES = {
+  moku_slow:{emo:"🧶",name:"もくもく職人タイプ",
+    desc:"自分のペースで、手や頭をつかう作業にじっくり向き合うのが得意。静かな環境と「困ったら聞ける」距離感のスタッフがいる事業所が合います。最初は週1〜2日からで大丈夫。"},
+  moku_go:{emo:"🛠️",name:"コツコツ積み上げタイプ",
+    desc:"集中できる環境で、しっかり通ってスキルと工賃を積み上げていきたいタイプ。静かな作業室＋ステップアップの仕組みがある事業所と相性◎。"},
+  wai_slow:{emo:"🍀",name:"ゆるっとつながりタイプ",
+    desc:"人の気配がある場所が安心するけど、無理なペースは苦手。アットホームで、午後からの通所や短時間利用に柔軟な事業所がぴったり。"},
+  wai_go:{emo:"🌞",name:"わいわいチャレンジタイプ",
+    desc:"人とかかわる仕事でエネルギーが出るタイプ。カフェ・接客・チーム作業など、「ありがとう」が直接とどく事業所で力を発揮できます。"},
+};
+const FACS = [
+  {name:"LE LiEN（ル・リアン）", area:"千葉県船橋市・金杉台", real:true,
+   tags:["パン・カフェ系作業","週1日からOK","送迎あり","昼食あり"],
+   sens:{音:2,光:2,人:3,におい:2},
+   fit:"自分のペースを大切にしたい人。ベーグルづくりやカフェ作業など「だれかに届く仕事」をしてみたい人。",
+   nofit:"完全に一人きりの環境で作業したい方には、にぎやかに感じる日があるかもしれません。",
+   score:{moku_slow:88,moku_go:84,wai_slow:95,wai_go:92}},
+  {name:"アトリエそらまめ（サンプル）", area:"千葉県・サンプル掲載", real:false,
+   tags:["軽作業・内職","静かな個別ブース","PC作業あり"],
+   sens:{音:1,光:2,人:2,におい:1},
+   fit:"音や人の多さが苦手で、静かな環境でもくもく作業したい人。",
+   nofit:"会話が多い職場の雰囲気を求める方には、静かすぎるかもしれません。",
+   score:{moku_slow:96,moku_go:93,wai_slow:72,wai_go:58}},
+  {name:"ワークベース湊（サンプル）", area:"千葉県・サンプル掲載", real:false,
+   tags:["農作業・屋外","チーム作業","週5日通所推奨"],
+   sens:{音:3,光:4,人:4,におい:3},
+   fit:"体を動かすのが好きで、しっかり通って体力と生活リズムをつくりたい人。",
+   nofit:"屋外作業が中心のため、暑さ寒さや日光が苦手な方にはきびしい日があります。",
+   score:{moku_slow:55,moku_go:74,wai_slow:68,wai_go:90}},
+];
+let qi = 0, answers = [];
+function startQuiz(){
+  qi = 0; answers = [];
+  show("q-start",false); show("q-result",false); show("q-body",true);
+  renderQ();
+  document.getElementById("quiz").scrollIntoView({block:"center"});
+}
+function show(id,on){document.getElementById(id).classList.toggle("hidden",!on)}
+function renderQ(){
+  const q = QS[qi];
+  document.getElementById("qnum").textContent = `QUESTION ${qi+1} / ${QS.length}`;
+  document.getElementById("qbarfill").style.width = ((qi)/QS.length*100)+"%";
+  const qt = document.getElementById("qtext");
+  qt.innerHTML = q.q; qt.classList.remove("fadein"); void qt.offsetWidth; qt.classList.add("fadein");
+  const box = document.getElementById("qopts");
+  box.innerHTML = "";
+  q.o.forEach(([emo,label,key])=>{
+    const b = document.createElement("button");
+    b.className = "opt fadein";
+    b.innerHTML = `<span class="emo">${emo}</span><span>${label}</span>`;
+    b.onclick = ()=>{answers[qi]=key; qi++; qi<QS.length ? renderQ() : showResult();};
+    box.appendChild(b);
+  });
+  document.getElementById("qback").style.visibility = qi>0 ? "visible":"hidden";
+}
+function backQuiz(){if(qi>0){qi--;renderQ();}}
+function proto(){alert("こちらは検証用プロトタイプのため、予約・問い合わせ機能は準備中です。\nLE LiENへのお問い合わせは、お電話または公式サイトからお願いします。");}
+function showResult(){
+  // tally
+  const c = {moku:0,wai:0,slow:0,go:0};
+  answers.forEach(k=>c[k]++);
+  const social = c.moku>=c.wai ? "moku":"wai";
+  const pace = c.slow>=c.go ? "slow":"go";
+  const tkey = social+"_"+pace;
+  const t = TYPES[tkey];
+  // sort facilities
+  const sorted = [...FACS].sort((a,b)=>b.score[tkey]-a.score[tkey]);
+  const dots = n=>{let s="";for(let i=1;i<=5;i++)s+=`<span class="dot${i<=n?" on":""}"></span>`;return s};
+  const cards = sorted.map((f,i)=>`
+    <div class="fcard${i===0?" best":""}">
+      ${i===0?'<span class="badge">いちばん相性がいい</span>':""}
+      <span class="match">${f.score[tkey]}<small>%match</small></span>
+      <h4>${f.name}</h4>
+      <p class="area">${f.area}</p>
+      <div class="tags">${f.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+      <div class="sensory">
+        ${Object.entries(f.sens).map(([k,v])=>`<div class="sitem">${k==="音"?"🔊 音":k==="光"?"💡 光":k==="人"?"👥 人の多さ":"👃 におい"}<div class="dots">${dots(v)}</div></div>`).join("")}
+      </div>
+      <p style="font-size:14px"><b style="color:var(--green)">✦ こんな人に合う：</b>${f.fit}</p>
+      <div class="honest"><b>正直にいうと…</b>${f.nofit}</div>
+      <div class="cta-row">
+        <button class="b1" onclick="proto()">見学を予約する</button>
+        <button class="b2" onclick="proto()">オンラインで話す</button>
+        <button class="b3" onclick="proto()">資料だけもらう</button>
+      </div>
+    </div>`).join("");
+  const r = document.getElementById("q-result");
+  r.innerHTML = `
+    <div class="result-type fadein">
+      <p class="rt-label">YOUR TYPE</p>
+      <span class="rt-emoji">${t.emo}</span>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+    </div>
+    <p class="result-head">あなたと相性のいい事業所（千葉県船橋市エリア）</p>
+    <div class="fcards">${cards}</div>
+    <button class="qback" onclick="startQuiz()" style="visibility:visible">もういちど診断する</button>
+  `;
+  show("q-body",false); show("q-result",true);
+  document.getElementById("quiz").scrollIntoView({block:"start"});
+}
+</script>
+</body>
+</html>
